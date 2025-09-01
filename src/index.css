@@ -1,1 +1,35 @@
-@import "tailwindcss"
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inpin Hongmengti';
+  src: url('../src/assets/fonts/inpin_hongmengti.woff2') format('woff2'),
+    url('../src/assets/fonts/inpin_hongmengti.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ZZZ System';
+  src: url('../src/assets/fonts/ZZZSystem-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --font-zzz_system: 'ZZZ System', sans-serif;
+
+  --color-anby-green: #92bc00;
+  --color-custom-cream: #f2ece2;
+  --color-custom-black-60: #18161499;
+  --color-custom-black: #181614;
+  --color-custom-gray: #47423f;
+  --color-nicole-pink: #e578a3;
+  --color-billy-red: #ae3936;
+}
+
+html {
+  background: var(--color-custom-cream);
+  color: var(--color-custom-black);
+  font-family: 'Inpin Hongmengti', Impact, Haettenschweiler, 'Arial Narrow Bold',
+    sans-serif;
+}
