@@ -6,6 +6,7 @@ import { Popover } from 'antd';
 import { LoginForm } from '../../components/login-form';
 import { useAuthStore } from '../../stores/auth';
 import { AuthApi } from '../../api/auth';
+import { Link } from 'react-router-dom';
 
 type MainLayoutProps = {
   children?: ReactNode;
@@ -37,9 +38,11 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       <main className="w-full h-dvh max-w-7xl mx-auto">
         <header className="bg-custom-cream h-14 w-full px-4 flex items-center justify-between sticky top-0">
           <div className="flex flex-1 items-center gap-2 color-custom-gray">
-            <p className=" text-[13px] font-zzz_system text-custom-gray">
-              GSM Demo
-            </p>
+            <Link to="/">
+              <p className=" text-[13px] font-zzz_system text-custom-gray">
+                GSM Demo
+              </p>
+            </Link>
             <div className="w-3 h-3 bg-custom-gray" />
             <div className="w-3 h-3  bg-custom-gray rounded-full" />
           </div>
