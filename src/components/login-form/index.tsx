@@ -18,12 +18,10 @@ export const LoginForm = () => {
     setLoading(true);
 
     try {
-      const { token } = await AuthApi.login({
+      await AuthApi.login({
         username: value.username,
         password: value.password,
       });
-
-      console.log('Login success, token:', token);
     } catch (err: unknown) {
       if (err instanceof Error) {
         messageApi.error(err.message);

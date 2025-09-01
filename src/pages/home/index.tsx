@@ -65,7 +65,7 @@ function HomePage() {
               There are three pages, one of which requires login to access{' '}
               <span className="underline">(Auth Store Test)</span>. In this
               context, the website simulates a Vendor Profile module form with
-              fewer fields.
+              fewer fields. Also, all stores are using Zustand. Please check the code base to see the flow.
             </p>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { Popover } from 'antd';
 import { LoginForm } from '../../components/login-form';
 import { useAuthStore } from '../../stores/auth';
 import { AuthApi } from '../../api/auth';
+import { Link } from 'react-router-dom';
 
 type MainLayoutProps = {
   children?: ReactNode;
@@ -14,7 +15,7 @@ type MainLayoutProps = {
 export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   const { token, user } = useAuthStore();
 
-  const isAuthenticated = !!token && user?.username;
+  const isAuthenticated = !!token && !!user?.username;
 
   const handleLogout = () => {
     AuthApi.logout();
@@ -37,9 +38,11 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       <main className="w-full h-dvh max-w-7xl mx-auto">
         <header className="bg-custom-cream h-14 w-full px-4 flex items-center justify-between sticky top-0">
           <div className="flex flex-1 items-center gap-2 color-custom-gray">
-            <p className=" text-[13px] font-zzz_system text-custom-gray">
-              GSM Demo
-            </p>
+            <Link to="/">
+              <p className=" text-[13px] font-zzz_system text-custom-gray">
+                GSM Demo
+              </p>
+            </Link>
             <div className="w-3 h-3 bg-custom-gray" />
             <div className="w-3 h-3  bg-custom-gray rounded-full" />
           </div>
@@ -60,7 +63,11 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
                 </button>
               </div>
             ) : (
-              <Popover content={<LoginForm />} title="Login" trigger="click">
+              <Popover
+                content={<LoginForm />}
+                title="Login"
+                trigger="click"
+                placement="bottomRight">
                 <button className="text-custom-cream bg-custom-black px-4 py-2 text-[13px] rounded-full cursor-pointer hover:text-custom-black hover:bg-anby-green duration-300">
                   Login
                 </button>
