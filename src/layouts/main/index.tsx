@@ -14,7 +14,7 @@ type MainLayoutProps = {
 export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   const { token, user } = useAuthStore();
 
-  const isAuthenticated = !!token && user?.username;
+  const isAuthenticated = !!token && !!user?.username;
 
   const handleLogout = () => {
     AuthApi.logout();
@@ -60,7 +60,11 @@ export const MainLayout: FC<MainLayoutProps> = ({ children }) => {
                 </button>
               </div>
             ) : (
-              <Popover content={<LoginForm />} title="Login" trigger="click">
+              <Popover
+                content={<LoginForm />}
+                title="Login"
+                trigger="click"
+                placement="bottomRight">
                 <button className="text-custom-cream bg-custom-black px-4 py-2 text-[13px] rounded-full cursor-pointer hover:text-custom-black hover:bg-anby-green duration-300">
                   Login
                 </button>
