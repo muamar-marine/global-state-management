@@ -5,9 +5,15 @@ import { useFormStore, type VendorInformationData } from '../../../stores/form';
 import { useLocation, useNavigate } from 'react-router-dom';
 import queryString from 'query-string';
 import { kVendorFormTab } from '../form.consts';
-import { useEffect } from 'react';
+import { useEffect, type FC } from 'react';
 
-export const VendorInformationForm = () => {
+type VendorInformationFormProps = {
+  isLoading?: boolean;
+};
+
+export const VendorInformationForm: FC<VendorInformationFormProps> = ({
+  isLoading,
+}) => {
   const [form] = Form.useForm();
 
   const { setData, data } = useFormStore();
@@ -52,6 +58,7 @@ export const VendorInformationForm = () => {
       </div>
 
       <Form<VendorInformationData>
+        disabled={isLoading}
         className="max-w-xl !mx-auto"
         form={form}
         onFinish={handleSubmit}

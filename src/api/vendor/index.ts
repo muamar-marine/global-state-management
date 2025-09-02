@@ -14,7 +14,16 @@ export class VendorApi {
 
   static createVendorProfile(params: VendorProfileType) {
     return new Promise((resolve) => {
-      console.log(params);
+      console.log(params, '<<< THIS IS SIMULATE CREATE');
+      setTimeout(() => {
+        resolve({});
+      }, 1500);
+    });
+  }
+
+  static EditVendorProfile(params: VendorProfileType) {
+    return new Promise((resolve) => {
+      console.log(params, '<<< THIS IS SIMULATE EDIT');
       setTimeout(() => {
         resolve({});
       }, 1500);
