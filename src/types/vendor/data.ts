@@ -1,7 +1,7 @@
 import type { kVendorStatus, kVendorType } from '../../constants/vendor.consts';
 
 export type VendorProfileType = {
-  id: number;
+  id?: number;
   name: string;
   status: keyof typeof kVendorStatus;
   type: keyof typeof kVendorType;
