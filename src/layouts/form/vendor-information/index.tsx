@@ -1,13 +1,46 @@
-import { Button, Form, Input, Select } from 'antd';
+import { Button, Form, Input, Select, type FormProps } from 'antd';
 import { kVendorStatus, kVendorType } from '../../../constants/vendor.consts';
 import { requiredRules } from '../../../utils/validators';
+import { useFormStore, type VendorInformationData } from '../../../stores/form';
+import { useLocation, useNavigate } from 'react-router-dom';
+import queryString from 'query-string';
+import { kVendorFormTab } from '../form.consts';
+import { useEffect } from 'react';
 
 export const VendorInformationForm = () => {
   const [form] = Form.useForm();
 
-  const handleSubmit = (v: unknown) => {
-    console.log(v);
+  const { setData, data } = useFormStore();
+
+  const nav = useNavigate();
+  const loc = useLocation();
+
+  const handleSubmit: FormProps<VendorInformationData>['onFinish'] = (v) => {
+    setData({ ...data, ...v });
+    nav({
+      pathname: loc.pathname,
+      search: queryString.stringify({
+        tab: kVendorFormTab.contactPerson,
+      }),
+    });
   };
+
+  useEffect(() => {
+    form.setFieldsValue({
+      name: data?.name,
+      status: data?.status,
+      type: data?.type,
+      address: data?.address,
+      coverage_area: data?.coverage_area,
+    });
+  }, [
+    data?.address,
+    data?.coverage_area,
+    data?.name,
+    data?.status,
+    data?.type,
+    form,
+  ]);
 
   return (
     <>
@@ -18,7 +51,7 @@ export const VendorInformationForm = () => {
         </p>
       </div>
 
-      <Form
+      <Form<VendorInformationData>
         className="max-w-xl !mx-auto"
         form={form}
         onFinish={handleSubmit}

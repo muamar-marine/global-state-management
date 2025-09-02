@@ -65,7 +65,8 @@ function HomePage() {
               There are three pages, one of which requires login to access{' '}
               <span className="underline">(Auth Store Test)</span>. In this
               context, the website simulates a Vendor Profile module form with
-              fewer fields. Also, all stores are using Zustand. Please check the code base to see the flow.
+              fewer fields. Also, all stores are using Zustand. Please check the
+              code base to see the flow.
             </p>
           </div>
         </div>
@@ -75,7 +76,7 @@ function HomePage() {
 
             <Link
               to="/vendor/detail"
-              className="hover:text-anby-green w-max block active:scale-[97.5%] duration-150">
+              className="hover:!text-anby-green w-max block active:scale-[97.5%] duration-150 !text-custom-black">
               <button className="cursor-pointer w-full flex items-center gap-4">
                 <p className="text-[21px]">DETAIL VENDOR</p>
                 <p className="font-zzz_system text-[13px]">DETAIL VENDOR</p>
@@ -89,7 +90,7 @@ function HomePage() {
             </h3>
             <Link
               to="/vendor/add"
-              className="hover:text-nicole-pink  active:scale-[97.5%] duration-150 flex">
+              className="hover:!text-nicole-pink !text-custom-black active:scale-[97.5%] duration-150 flex">
               <button className="cursor-pointer justify-end w-full flex items-center gap-4">
                 <p className="text-[21px]">ADD VENDOR</p>
                 <p className="font-zzz_system text-[13px]">ADD VENDOR</p>
@@ -97,7 +98,7 @@ function HomePage() {
             </Link>
             <Link
               to="/vendor/edit"
-              className="hover:text-nicole-pink  active:scale-[97.5%] duration-150 flex">
+              className="hover:!text-nicole-pink !text-custom-black active:scale-[97.5%] duration-150 flex">
               <button className="cursor-pointer justify-end w-full flex items-center gap-4">
                 <p className="text-[21px]">EDIT VENDOR</p>
                 <p className="font-zzz_system text-[13px]">EDIT VENDOR</p>

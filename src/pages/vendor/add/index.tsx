@@ -6,7 +6,7 @@ import {
 } from 'react-router-dom';
 import { MainLayout } from '../../../layouts/main';
 import queryString from 'query-string';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   kVendorFormTab,
   kVendorFormTabContactPerson,
@@ -18,10 +18,18 @@ import {
 import { ContactPersonForm } from '../../../layouts/form/contact-person';
 import { VendorInformationForm } from '../../../layouts/form/vendor-information';
 import { LegalInformationForm } from '../../../layouts/form/legal-information';
+import { useFormStore } from '../../../stores/form';
+import { VendorApi } from '../../../api/vendor';
+import type { VendorProfileType } from '../../../types/vendor/data';
+import { App } from 'antd';
 
 export const AddVendorPage = () => {
   const loc = useLocation();
   const nav = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const { message } = App.useApp();
+
+  const { setData } = useFormStore();
 
   const currentTab = queryString.parse(loc?.search)?.tab as VendorFormTabEnum;
 
@@ -48,10 +56,30 @@ export const AddVendorPage = () => {
     };
   };
 
+  const handleCreateVendor = async (value: VendorProfileType) => {
+    setLoading(true);
+    try {
+      await VendorApi.createVendorProfile(value);
+      message.success('New Vendor Profile has been added.');
+      setData(null);
+      nav('/');
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        console.error(err.message);
+      } else {
+        console.error('Unknown error occured');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const tabContent: Record<VendorFormTabEnum, ReactNode> = {
     [kVendorFormTabVendorInformation]: <VendorInformationForm />,
     [kVendorFormTabContactPerson]: <ContactPersonForm />,
-    [kVendorFormTabLegalInformation]: <LegalInformationForm />,
+    [kVendorFormTabLegalInformation]: (
+      <LegalInformationForm isLoading={loading} onFinish={handleCreateVendor} />
+    ),
   };
 
   return (

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Button, Form, Input, type FormProps, message } from 'antd';
+import { Button, Form, Input, type FormProps, App } from 'antd';
 
 import { AuthApi } from '../../api/auth';
 
@@ -11,7 +11,7 @@ type FieldType = {
 
 export const LoginForm = () => {
   const [form] = Form.useForm();
-  const [messageApi, contextHolder] = message.useMessage();
+  const { message } = App.useApp();
   const [loading, setLoading] = useState(false);
 
   const handleLogin: FormProps<FieldType>['onFinish'] = async (value) => {
@@ -24,9 +24,9 @@ export const LoginForm = () => {
       });
     } catch (err: unknown) {
       if (err instanceof Error) {
-        messageApi.error(err.message);
+        message.error(err.message);
       } else {
-        messageApi.error('Unknown error occured');
+        message.error('Unknown error occured');
       }
     } finally {
       setLoading(false);
@@ -35,7 +35,6 @@ export const LoginForm = () => {
 
   return (
     <>
-      {contextHolder}
       <Form
         form={form}
         onFinish={handleLogin}
