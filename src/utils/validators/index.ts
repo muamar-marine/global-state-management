@@ -1,0 +1,1 @@
+export const requiredRules = { required: true, message: 'Required' };
